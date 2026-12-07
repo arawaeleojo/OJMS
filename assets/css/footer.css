@@ -1,0 +1,171 @@
+/* =========================================================
+   Shared public footer
+   Loaded automatically by assets/js/layout.js, which renders
+   the footer markup. Colour fallbacks keep it working even if
+   an older styles.css is cached.
+========================================================= */
+
+.site-footer
+{
+  background: var(--navy, #1E293B);
+  color: var(--white, #FFFFFF);
+  padding: 36px 0 24px;
+}
+
+/* Three-column footer: About | Quick Links | Contact */
+.site-footer .footer-grid
+{
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 32px 48px;
+}
+
+.site-footer .footer-col
+{
+  min-width: 0;
+}
+
+.site-footer .footer-brand
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white, #FFFFFF);
+  text-decoration: none;
+}
+
+.site-footer .footer-brand .brand-mark
+{
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--crimson, #991B1B);
+  color: var(--white, #FFFFFF);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.site-footer .footer-brand-text strong
+{
+  display: block;
+  font-family: var(--font-serif, "Lora", Georgia, serif);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.site-footer .footer-brand-text span
+{
+  display: block;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.site-footer .footer-description
+{
+  margin: 16px 0 0;
+  max-width: 38ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.site-footer .footer-heading
+{
+  margin: 4px 0 16px;
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fca5a5;
+}
+
+.site-footer .footer-links,
+.site-footer .footer-contact
+{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.site-footer .footer-links a,
+.site-footer .footer-contact a
+{
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-contact a:hover
+{
+  color: var(--white, #FFFFFF);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer .footer-contact li
+{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.site-footer .footer-contact a
+{
+  overflow-wrap: anywhere;
+}
+
+.site-footer .footer-icon
+{
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.site-footer .copyright
+{
+  margin: 32px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* Tablet: About spans the full width, Links + Contact side by side */
+@media (max-width: 900px)
+{
+  .site-footer .footer-grid
+  {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer .footer-about
+  {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .footer-description
+  {
+    max-width: 60ch;
+  }
+}
+
+/* Mobile: single column */
+@media (max-width: 640px)
+{
+  .site-footer .footer-grid
+  {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
