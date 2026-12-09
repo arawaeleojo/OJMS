@@ -1496,6 +1496,7 @@ body.author-dashboard {
 
 .author-footer-simple {
     width: 100%;
+    min-height: 0; /* override the 170px min-height of the older .author-footer rule */
     margin-top: auto;
     padding: 22px 24px;
     background: #1e293b;

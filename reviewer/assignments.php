@@ -52,6 +52,14 @@ try {
 } catch (PDOException $e) {
     error_log("Reviewer assignments error: " . $e->getMessage());
 }
+
+// Pagination (summary counts above still cover all assignments)
+$perPage = 10;
+$totalPages = max(1, (int)ceil($totalAssigned / $perPage));
+$currentPage = max(1, (int)($_GET['page'] ?? 1));
+$currentPage = min($currentPage, $totalPages);
+$offset = ($currentPage - 1) * $perPage;
+$assignments = array_slice($assignments, $offset, $perPage);
 ?>
 
 <!DOCTYPE html>
@@ -971,6 +979,78 @@ a:active {
 }
 
 
+/* RESULTS COUNT + PAGINATION (same design as the editor portal) */
+
+.results-count {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.pagination-pages {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn,
+.pagination-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pagination-btn:hover:not(.disabled),
+.pagination-number:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.pagination-number.active {
+    background: #991b1b;
+    border-color: #991b1b;
+    color: #fff;
+}
+
+.pagination-btn.disabled {
+    color: #94a3b8;
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .pagination {
+        justify-content: center;
+    }
+
+    .pagination-pages {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+    }
+}
     </style>
 </head>
 
@@ -1053,6 +1133,11 @@ a:active {
 
 <?php else: ?>
 
+<p class="results-count">
+    Showing <?= $offset + 1 ?>&ndash;<?= min($offset + $perPage, $totalAssigned) ?>
+    of <?= $totalAssigned ?> manuscript<?= $totalAssigned === 1 ? '' : 's' ?>
+</p>
+
 <div class="assignment-table-wrapper">
 
     <table class="assignment-table">
@@ -1118,6 +1203,34 @@ a:active {
     </table>
 
 </div>
+
+<?php if ($totalPages > 1): ?>
+    <nav class="pagination" aria-label="Assignments pagination">
+
+        <?php if ($currentPage > 1): ?>
+            <a class="pagination-btn" href="assignments.php?page=<?= $currentPage - 1 ?>">&larr; Previous</a>
+        <?php else: ?>
+            <span class="pagination-btn disabled" aria-disabled="true">&larr; Previous</span>
+        <?php endif; ?>
+
+        <div class="pagination-pages">
+            <?php for ($pageNum = 1; $pageNum <= $totalPages; $pageNum++): ?>
+                <a
+                    href="assignments.php?page=<?= $pageNum ?>"
+                    class="pagination-number <?= $pageNum === $currentPage ? 'active' : '' ?>"
+                    <?= $pageNum === $currentPage ? 'aria-current="page"' : '' ?>
+                ><?= $pageNum ?></a>
+            <?php endfor; ?>
+        </div>
+
+        <?php if ($currentPage < $totalPages): ?>
+            <a class="pagination-btn" href="assignments.php?page=<?= $currentPage + 1 ?>">Next &rarr;</a>
+        <?php else: ?>
+            <span class="pagination-btn disabled" aria-disabled="true">Next &rarr;</span>
+        <?php endif; ?>
+
+    </nav>
+<?php endif; ?>
 
 <?php endif; ?>
 

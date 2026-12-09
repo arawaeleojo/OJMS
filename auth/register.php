@@ -57,10 +57,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
 
             $stmt->execute([$email]);
+            $emailTaken = (bool) $stmt->fetch();
 
-            if ($stmt->fetch()) {
-                $errors[] = 'An account with this email already exists.';
-            } else {
+            $stmt = $pdo->prepare(
+                "SELECT id FROM users WHERE phone = ? LIMIT 1"
+            );
+
+            $stmt->execute([$phone]);
+            $phoneTaken = (bool) $stmt->fetch();
+
+            if ($emailTaken) {
+                $errors[] = 'An account with this email address already exists. Please use a different email or log in.';
+            }
+
+            if ($phoneTaken) {
+                $errors[] = 'This phone number is already registered to another account. Please use a different phone number.';
+            }
+
+            if (empty($errors)) {
 
                 $firstName = array_shift($nameParts);
                 $lastName = array_pop($nameParts);
@@ -161,7 +175,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             error_log("Registration error: " . $e->getMessage());
 
-            $errors[] = 'Registration failed. Please try again.';
+            // Duplicate value rejected by a unique index (e.g. two sign-ups at the same moment)
+            $dbMessage = strtolower((string) ($e->errorInfo[2] ?? $e->getMessage()));
+
+            if ($e->getCode() === '23000' && strpos($dbMessage, 'duplicate') !== false) {
+                if (strpos($dbMessage, 'phone') !== false) {
+                    $errors[] = 'This phone number is already registered to another account. Please use a different phone number.';
+                } elseif (strpos($dbMessage, 'email') !== false) {
+                    $errors[] = 'An account with this email address already exists. Please use a different email or log in.';
+                } else {
+                    $errors[] = 'An account with these details already exists. Please check your email address and phone number.';
+                }
+            } else {
+                $errors[] = 'Registration failed. Please try again.';
+            }
         }
     }
 }
@@ -182,7 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     rel="stylesheet">
   <!-- Styles -->
   <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="auth.css?v=2">
   <style>
     .register-main { display: flex; justify-content: center; align-items: center; width: 100%; box-sizing: border-box; padding: 48px 20px; }
     .register-section { width: 100%; display: flex; justify-content: center; box-sizing: border-box; }
@@ -235,15 +262,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <div class="form-field">
               <label for="name">Full name</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" value="<?= e($_POST['name'] ?? '') ?>" required>
             </div>
             <div class="form-field">
               <label for="email">Email address</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@institution.edu" required>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@institution.edu" value="<?= e($_POST['email'] ?? '') ?>" required>
             </div>
             <div class="form-field">
               <label for="phone">Phone number</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" value="<?= e($_POST['phone'] ?? '') ?>" required>
             </div>
             <div class="form-field">
               <label for="password">Password</label>

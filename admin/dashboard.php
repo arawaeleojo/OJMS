@@ -34,13 +34,13 @@ $stmt = $pdo->query("
 ");
 $underReview = (int) $stmt->fetchColumn();
 
-// Accepted manuscripts
+// Published manuscripts
 $stmt = $pdo->query("
     SELECT COUNT(*)
     FROM articles
-    WHERE status = 'accepted'
+    WHERE status = 'published'
 ");
-$acceptedManuscripts = (int) $stmt->fetchColumn();
+$publishedManuscripts = (int) $stmt->fetchColumn();
 
 // Rejected manuscripts
 $stmt = $pdo->query("
@@ -1006,8 +1006,8 @@ body {
         </div>
 
         <div class="stat-card accepted">
-            <div class="stat-label">Accepted</div>
-            <div class="stat-value"><?= $acceptedManuscripts ?></div>
+            <div class="stat-label">Published</div>
+            <div class="stat-value"><?= $publishedManuscripts ?></div>
         </div>
 
         <div class="stat-card rejected">

@@ -581,7 +581,6 @@ if ($adminName === '') {
         <a href="dashboard.php">Dashboard</a>
         <a href="reviewers.php">Manage Accounts</a>
         <a href="users.php">Users</a>
-        <a href="logs.php">Activity Logs</a>
 
         <a href="settings.php" class="admin-profile-pill active" aria-current="page" title="Profile &amp; Settings">
             <svg xmlns="http://www.w3.org/2000/svg"

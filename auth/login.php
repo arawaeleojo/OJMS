@@ -4,6 +4,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $errors = [];
+$successMessage = get_flash('login_success') ?? '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -104,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     rel="stylesheet">
   <!-- Styles -->
   <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="auth.css?v=2">
 </head>
 
 <body class="login-page" data-page="login" data-root="../">
@@ -117,6 +118,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1 id="login-title">Log in</h1>
         <p>Sign in with your account to continue to your portal.</p>
       </header>
+
+      <?php if ($successMessage !== ''): ?>
+      <div class="auth-feedback" data-kind="success" role="status">
+        <p><?= e($successMessage) ?></p>
+      </div>
+      <?php endif; ?>
 
       <?php if (!empty($errors)): ?>
       <div class="auth-feedback" role="alert">
@@ -152,9 +159,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
                 <line x1="2" y1="2" x2="22" y2="22" />
               </svg>
-            </button>   
+            </button>
            </div>
 
+          <div class="forgot-row">
+            <a class="forgot-link" href="forgot-password.php">Forgot password?</a>
+          </div>
         </div>
 
         <button class="login-submit" type="submit">Log in</button>

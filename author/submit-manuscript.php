@@ -41,6 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Abstract is required.';
     }
 
+    if ($authors === '') {
+        $errors[] = 'Author name(s) are required.';
+    }
+
     if (!isset($_FILES['manuscript']) ||
         $_FILES['manuscript']['error'] !== UPLOAD_ERR_OK) {
 
@@ -262,8 +266,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="manuscript-abstract">Abstract <span aria-hidden="true">*</span></label>
         <textarea id="manuscript-abstract" name="abstract" rows="7" required></textarea>
 
-        <label for="manuscript-authors">Authors <span class="optional-label">(optional, separate names with commas)</span></label>
-        <input id="manuscript-authors" name="authors" type="text" autocomplete="off">
+        <label for="manuscript-authors">Authors <span aria-hidden="true">*</span> <span class="optional-label">(separate names with commas)</span></label>
+        <input id="manuscript-authors" name="authors" type="text" required autocomplete="off">
 
         <label for="manuscript-file">Manuscript file <span aria-hidden="true">*</span></label>
         <input id="manuscript-file" name="manuscript" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>

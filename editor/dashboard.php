@@ -24,7 +24,6 @@ if ($eicName === '') {
 $totalManuscripts = 0;
 $pendingReview = 0;
 $underReview = 0;
-$accepted = 0;
 $rejected = 0;
 $published = 0;
 $recentManuscripts = [];
@@ -36,7 +35,6 @@ try {
             COUNT(*) AS total,
             SUM(status = 'pending_review') AS pending_review,
             SUM(status = 'under_review') AS under_review,
-            SUM(status = 'accepted') AS accepted,
             SUM(status = 'rejected') AS rejected,
             SUM(status = 'published') AS published
         FROM articles
@@ -47,7 +45,6 @@ try {
     $totalManuscripts = (int) ($stats['total'] ?? 0);
     $pendingReview = (int) ($stats['pending_review'] ?? 0);
     $underReview = (int) ($stats['under_review'] ?? 0);
-    $accepted = (int) ($stats['accepted'] ?? 0);
     $rejected = (int) ($stats['rejected'] ?? 0);
     $published = (int) ($stats['published'] ?? 0);
 
@@ -188,7 +185,7 @@ try {
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
@@ -652,7 +649,7 @@ a {
 /* STAT CARDS */
 
 .stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 30px;
 }
@@ -930,13 +927,6 @@ th {
                 <p>Under review</p>
             </div>
             <h2><?= $underReview ?></h2>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <p>Accepted</p>
-            </div>
-            <h2><?= $accepted ?></h2>
         </div>
 
         <div class="stat-card">

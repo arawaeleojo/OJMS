@@ -74,26 +74,16 @@ if (isset($_GET['download'])) {
         exit('Manuscript file not found.');
     }
 
-    $baseDirectory = realpath(__DIR__ . '/../');
-    $filePath = realpath(__DIR__ . '/../' . ltrim($storedPath, '/'));
+    // document_path holds the full server path; resolve it inside ojms_manuscripts/
+    require_once __DIR__ . '/../includes/manuscript-files.php';
+    $filePath = ojms_resolve_manuscript_path((string) $storedPath);
 
-    if (
-        !$baseDirectory ||
-        !$filePath ||
-        strpos($filePath, $baseDirectory . DIRECTORY_SEPARATOR) !== 0 ||
-        !is_file($filePath)
-    ) {
+    if ($filePath === null) {
+        error_log('Reviewer manuscript download: file not found for assignment ' . (int) $assignmentId . '.');
         exit('Manuscript file unavailable.');
     }
 
-    $filename = $assignment['original_filename'] ?? basename($filePath);
-
-    header('Content-Type: application/octet-stream');
-    header('Content-Disposition: attachment; filename="' . basename($filename) . '"');
-    header('Content-Length: ' . filesize($filePath));
-
-    readfile($filePath);
-    exit;
+    ojms_send_manuscript_download($filePath, $assignment['original_filename'] ?? null);
 }
 
 /* Review submission */

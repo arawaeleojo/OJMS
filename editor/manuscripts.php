@@ -84,37 +84,9 @@ function manuscripts_dependent_columns(PDO $pdo): array {
  * upload directory. Returns null if it cannot be resolved safely.
  */
 function manuscripts_resolve_document(string $storedPath): ?string {
-    $storedPath = trim($storedPath);
-    if ($storedPath === '') {
-        return null;
-    }
-
-    $uploadDir = realpath(dirname(__DIR__) . '/ojms_manuscripts');
-    if ($uploadDir === false) {
-        return null;
-    }
-    $allowedPrefix = rtrim($uploadDir, '/\\') . DIRECTORY_SEPARATOR;
-
-    // submit-manuscript.php stores the absolute path; also accept a path
-    // relative to the project root or a bare filename.
-    $candidates = [
-        $storedPath,
-        dirname(__DIR__) . '/' . ltrim($storedPath, '/\\'),
-        $uploadDir . DIRECTORY_SEPARATOR . basename($storedPath),
-    ];
-
-    foreach ($candidates as $candidate) {
-        $real = realpath($candidate);
-        if (
-            $real !== false &&
-            is_file($real) &&
-            strncmp($real, $allowedPrefix, strlen($allowedPrefix)) === 0
-        ) {
-            return $real;
-        }
-    }
-
-    return null;
+    // Shared with the editor and reviewer download pages
+    require_once __DIR__ . '/../includes/manuscript-files.php';
+    return ojms_resolve_manuscript_path($storedPath);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete_manuscript') {

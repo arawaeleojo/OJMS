@@ -89,26 +89,16 @@ if (isset($_GET['download']) && $manuscript) {
         exit('Manuscript file not found.');
     }
 
-    $baseDirectory = realpath(__DIR__ . '/../');
-    $filePath = realpath(__DIR__ . '/../' . ltrim($storedPath, '/'));
+    // document_path holds the full server path; resolve it inside ojms_manuscripts/
+    require_once __DIR__ . '/../includes/manuscript-files.php';
+    $filePath = ojms_resolve_manuscript_path((string) $storedPath);
 
-    if (
-        !$baseDirectory ||
-        !$filePath ||
-        strpos($filePath, $baseDirectory . DIRECTORY_SEPARATOR) !== 0 ||
-        !is_file($filePath)
-    ) {
+    if ($filePath === null) {
+        error_log('EIC manuscript download: file not found for article ' . (int) $articleId . '.');
         exit('Manuscript file unavailable.');
     }
 
-    $filename = $manuscript['original_filename'] ?? basename($filePath);
-
-    header('Content-Type: application/octet-stream');
-    header('Content-Disposition: attachment; filename="' . basename($filename) . '"');
-    header('Content-Length: ' . filesize($filePath));
-
-    readfile($filePath);
-    exit;
+    ojms_send_manuscript_download($filePath, $manuscript['original_filename'] ?? null);
 }
 
 // Reviewer assignment handling

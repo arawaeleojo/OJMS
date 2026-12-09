@@ -247,6 +247,43 @@
   text-underline-offset: 3px;
 }
 
+/* Primary button style used on a link (reset-password page) */
+a.login-submit
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Forgot password link (login page) */
+.forgot-row
+{
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 4px;
+  text-align: right;
+}
+
+.forgot-row .forgot-link
+{
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #991B1B;
+  text-decoration: none;
+}
+
+.forgot-row .forgot-link:hover
+{
+  color: #7F1D1D;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 [hidden]
 {
   display: none !important;

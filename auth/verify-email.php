@@ -70,7 +70,7 @@ if ($token === '' || !preg_match('/^[a-f0-9]{64}$/', $token)) {
           rel="stylesheet">
 
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="auth.css?v=2">
 </head>
 
 <body>
